@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sleeve Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="login" aria-label="Sign in">
+ <div class="l-art">
+  <h1>Sleeve <em>Notes</em></h1>
+  <p>A shelf for every album you’ve actually listened to. Rate it. Argue with yourself later.</p>
+  <div class="disc" aria-hidden="true"></div>
+ </div>
+ <form class="l-form" id="loginForm">
+  <h2>Back at the counter?</h2>
+  <label class="field">Name<input id="lu" required autocomplete="username" placeholder="e.g. Mara"></label>
+  <label class="field">Password<input id="lp" type="password" required autocomplete="current-password" placeholder="anything works, it’s a demo"></label>
+  <button class="btn" type="submit">Drop the needle</button>
+  <small>Demo login. Nothing leaves your browser.</small>
+ </form>
+</section>
+
+<div id="app" hidden>
+ <nav class="nav" aria-label="Main">
+  <div class="logo">Sleeve <span>Notes</span></div>
+  <button id="nLib" aria-current="page">Library</button>
+  <button id="nAdd">Add album</button>
+  <button id="nOut">Sign out</button>
+  <div class="who" id="who"></div>
+ </nav>
+ <main>
+  <header class="hello"><h2 id="hi">Your <u>shelf</u>.</h2></header>
+  <div class="stats" aria-label="Stats">
+   <div><b id="sT">0</b><span>Albums</span></div>
+   <div><b id="sA">–</b><span>Avg rating</span></div>
+   <div><b id="sG">–</b><span>Top genre</span></div>
+  </div>
+  <div class="tools">
+   <label class="field search">Search<input id="q" type="search" placeholder="Title or artist"></label>
+   <label class="field">Sort<select id="sort"><option value="rating">Highest rated</option><option value="new">Newest added</option><option value="artist">Artist A–Z</option></select></label>
+   <label class="field">Genre<select id="gen"></select></label>
+  </div>
+  <div class="grid" id="grid"></div>
+ </main>
+</div>
+
+<dialog id="dView"><div class="d-in" id="viewBody"></div></dialog>
+
+<dialog id="dForm"><form class="d-in" id="albumForm">
+ <div class="d-head"><h2 id="fTitle">Add album</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+ <label class="field">Title<input id="fT" required></label>
+ <label class="field">Artist<input id="fA" required></label>
+ <div class="row">
+  <label class="field">Year<input id="fY" type="number" min="1900" max="2100" required></label>
+  <label class="field">Rating (1–10)<input id="fR" type="number" min="1" max="10" required></label>
+ </div>
+ <label class="field">Genre<input id="fG" required list="gl" placeholder="Jazz, Rock…"></label><datalist id="gl"></datalist>
+ <label class="field">Cover image URL (optional)<input id="fC" type="url" placeholder="https://…"></label>
+ <label class="field">Short review (optional)<textarea id="fV" rows="3" maxlength="240"></textarea></label>
+ <div class="acts"><button class="btn" type="submit">Save to shelf</button><button class="btn ghost" type="button" data-close>Cancel</button></div>
+</form></dialog>
+
+<div class="foot">Sleeve Notes. Made by hand. No algorithm told you what to like.</div>
+
+<!-- Spin chatbot (Botpress webchat) -->
+<link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+<script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+<script>
+  fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/df29d96a-00dd-4b20-abd2-a29d5f8d7db8/config")
+    .then((res) => res.json())
+    .then(({ webchat }) =>
+      VdkEdgeWebchat.mount({ ...webchat, mode: "bubble", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "df29d96a-00dd-4b20-abd2-a29d5f8d7db8" })
+    );
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
